@@ -8,6 +8,7 @@
  */
 
 require_once('libraries/database.php');
+require_once('libraries/models/Article.php');
 require_once('libraries/utils.php');
 
 /**
@@ -22,7 +23,8 @@ $id = $_GET['id'];
 /**
  * 2. Vérification que l'article existe bel et bien
  */
-$article = findArticle($id);
+$model = new Article();
+$article = $model->find($id);
 if (!$article) {
     die("L'article $id n'existe pas, donc vous ne pouvez pas le supprimer !");
 }
@@ -30,7 +32,7 @@ if (!$article) {
 /**
  * 3. Réelle suppression de l'article
  */
-deleteArticle($id);
+$model->delete($id);
 
 /**
  * 4. Redirection vers la page d'accueil

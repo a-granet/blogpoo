@@ -8,6 +8,8 @@
  */
 
 require_once('libraries/database.php');
+require_once('libraries/models/Article.php');
+require_once('libraries/models/Comment.php');
 require_once('libraries/utils.php');
 
 /**
@@ -26,7 +28,9 @@ if (!$article_id) {
 /**
  * 2. Récupération de l'article en question
  */
-$article = findArticle($article_id);
+$articleModel = new Article();
+$commentModel = new Comment();
+$article = $articleModel->find($article_id);
 
 if (!$article) {
     die("L'article $article_id n'existe pas !");
@@ -35,7 +39,7 @@ if (!$article) {
 /**
  * 3. Récupération des commentaires de l'article en question
  */
-$commentaires = findAllComments($article_id);
+$commentaires = $commentModel->findAllWithArticle($article_id);
 
 /**
  * 4. On affiche

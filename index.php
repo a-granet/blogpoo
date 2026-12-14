@@ -7,12 +7,14 @@
  */
 
 require_once('libraries/database.php');
+require_once('libraries/models/Article.php');
 require_once('libraries/utils.php');
 
 /**
  * 1. Récupération des articles
  */
-$articles = findAllArticles();
+$model = new Article();
+$articles = $model->findAll();
 
 /**
  * 2. Affichage
