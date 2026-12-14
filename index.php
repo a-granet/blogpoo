@@ -14,7 +14,7 @@ require_once('libraries/utils.php');
  * 1. Récupération des articles
  */
 $model = new Article();
-$articles = $model->findAll();
+$articles = $model->findAll("created_at DESC");
 
 /**
  * 2. Affichage

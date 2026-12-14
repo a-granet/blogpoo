@@ -4,6 +4,8 @@ require_once('libraries/models/Model.php');
 
 class Comment extends Model
 {
+    protected $table = "comments";
+
     /**
      * Retourne la liste des commentaires d'un article
      *
@@ -17,33 +19,6 @@ class Comment extends Model
         $commentaires = $query->fetchAll();
 
         return $commentaires;
-    }
-
-    /**
-     * Retourne un commentaire grâce à son identifiant (ou false s'il n'existe pas)
-     *
-     * @param integer $id
-     * @return array|bool
-     */
-    public function find(int $id)
-    {
-        $query = $this->pdo->prepare('SELECT * FROM comments WHERE id = :id');
-        $query->execute(['id' => $id]);
-        $comment = $query->fetch();
-
-        return $comment;
-    }
-
-    /**
-     * Supprime un commentaire grâce à son identifiant
-     *
-     * @param integer $id
-     * @return void
-     */
-    public function delete(int $id): void
-    {
-        $query = $this->pdo->prepare('DELETE FROM comments WHERE id = :id');
-        $query->execute(['id' => $id]);
     }
 
     /**
