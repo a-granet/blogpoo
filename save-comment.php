@@ -9,6 +9,8 @@
  */
 
 require_once('libraries/database.php');
+require_once('libraries/models/Article.php');
+require_once('libraries/models/Comment.php');
 require_once('libraries/utils.php');
 
 /**
@@ -38,7 +40,9 @@ if (!$author || !$article_id || !$content) {
 /**
  * 2. Vérification que l'id de l'article pointe bien vers un article qui existe
  */
-$article = findArticle($article_id);
+$articleModel = new Article();
+$commentModel = new Comment();
+$article = $articleModel->find($article_id);
 
 if (!$article) {
     die("Attention ! L'article $article_id n'existe pas !");
@@ -47,7 +51,7 @@ if (!$article) {
 /**
  * 3. Insertion du commentaire
  */
-insertComment($author, $content, $article_id);
+$commentModel->insert($author, $content, $article_id);
 
 /**
  * 4. Redirection vers l'article en question
