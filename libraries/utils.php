@@ -16,3 +16,15 @@ function render(string $path, array $variables = [])
 
     require('templates/layout.html.php');
 }
+
+/**
+ * Redirige le visiteur vers une autre URL
+ *
+ * @param string $url
+ * @return void
+ */
+function redirect(string $url): void
+{
+    header("Location: $url");
+    exit();
+}

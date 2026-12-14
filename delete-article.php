@@ -25,6 +25,7 @@ $id = $_GET['id'];
  * PS : Vous remarquez que ce sont les mêmes lignes que pour l'index.php ?!
  */
 require_once('libraries/database.php');
+require_once('libraries/utils.php');
 $pdo = getPdo();
 
 /**
@@ -45,5 +46,4 @@ $query->execute(['id' => $id]);
 /**
  * 5. Redirection vers la page d'accueil
  */
-header("Location: index.php");
-exit();
+redirect("index.php");
