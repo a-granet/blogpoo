@@ -2,7 +2,7 @@
 
 require_once('libraries/database.php');
 
-class Model
+abstract class Model
 {
     protected $pdo;
     protected $table;
