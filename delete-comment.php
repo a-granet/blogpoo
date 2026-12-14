@@ -7,7 +7,7 @@
  * puis on le supprime et on redirige vers l'article
  */
 
-require_once('libraries/database.php');
+require_once('libraries/models/Model.php');
 require_once('libraries/models/Comment.php');
 require_once('libraries/utils.php');
 

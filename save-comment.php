@@ -8,7 +8,7 @@
  * et on redirige l'utilisateur vers l'article
  */
 
-require_once('libraries/database.php');
+require_once('libraries/models/Model.php');
 require_once('libraries/models/Article.php');
 require_once('libraries/models/Comment.php');
 require_once('libraries/utils.php');

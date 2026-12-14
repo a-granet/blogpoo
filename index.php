@@ -6,7 +6,7 @@
  * On récupère les articles du plus récent au plus ancien puis on les affiche
  */
 
-require_once('libraries/database.php');
+require_once('libraries/models/Model.php');
 require_once('libraries/models/Article.php');
 require_once('libraries/utils.php');
 
